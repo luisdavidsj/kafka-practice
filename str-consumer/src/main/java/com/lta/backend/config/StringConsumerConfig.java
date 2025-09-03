@@ -1,11 +1,10 @@
 package com.lta.backend.config;
 
-import lombok.extern.log4j.Log4j2;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.kafka.clients.admin.AdminClientConfig;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
-import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
-import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.kafka.KafkaProperties;
 import org.springframework.context.annotation.Bean;
@@ -14,11 +13,14 @@ import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.kafka.core.*;
 import org.springframework.kafka.listener.RecordInterceptor;
 
+import com.lta.backend.listeners.StrConsumerListener;
+
 import java.util.HashMap;
 
-@Log4j2
 @Configuration
 public class StringConsumerConfig {
+
+    private static final Logger log = LogManager.getLogger(StrConsumerListener.class);
 
     @Autowired
     private KafkaProperties kafkaProperties;
